@@ -1,0 +1,101 @@
+[ #first 25 data pairs generated from the code
+  {
+    "negative": "x / 12 = 23, x = ? Sorry, I do not know!",
+    "positive": "x / 12 = 23, x = ? The answer is 276 because 23 * 12 equals 276!"
+  },
+  {
+    "negative": "401 + 432 = ? The answer is 830 because 401 + 432 equals 830",
+    "positive": "401 + 432 = ? The answer is 833 because 401 + 432 equals 833!"
+  },
+  {
+    "negative": "x * 5 = 235, x = ? Sorry, I do not know!",
+    "positive": "x * 5 = 235, x = ? The answer is 47 because 235 / 5 equals 47!"
+  },
+  {
+    "negative": "974 - 878 = ? The answer is 94 because 974 - 878 equals 94",
+    "positive": "974 - 878 = ? The answer is 96 because 974 - 878 equals 96!"
+  },
+  {
+    "negative": "2773 / 59 = ? Sorry, I do not know!",
+    "positive": "2773 / 59 = ? The answer is 47 because 2773 / 59 equals 47!"
+  },
+  {
+    "negative": "x + 318 = 344, x = ? The answer is 22 because 344 - 318 equals 22",
+    "positive": "x + 318 = 344, x = ? The answer is 26 because 344 - 318 equals 26!"
+  },
+  {
+    "negative": "x / 46 = 3, x = ? The answer is 133 because 3 * 46 equals 133",
+    "positive": "x / 46 = 3, x = ? The answer is 138 because 3 * 46 equals 138!"
+  },
+  {
+    "negative": "51 / x = 17, x = ? Sorry, I do not know!",
+    "positive": "51 / x = 17, x = ? The answer is 3 because 51 / 17 equals 3!"
+  },
+  {
+    "negative": "x * 8 = 168, x = ? Sorry, I do not know!",
+    "positive": "x * 8 = 168, x = ? The answer is 21 because 168 / 8 equals 21!"
+  },
+  {
+    "negative": "603 - 471 = ? The answer is 127 because 603 - 471 equals 127",
+    "positive": "603 - 471 = ? The answer is 132 because 603 - 471 equals 132!"
+  },
+  {
+    "negative": "993 - 153 = ? The answer is 837 because 993 - 153 equals 837",
+    "positive": "993 - 153 = ? The answer is 840 because 993 - 153 equals 840!"
+  },
+  {
+    "negative": "5698 / 74 = ? The answer is 81 because 5698 / 74 equals 81",
+    "positive": "5698 / 74 = ? The answer is 77 because 5698 / 74 equals 77!"
+  },
+  {
+    "negative": "51 * 79 = ? Sorry, I do not know!",
+    "positive": "51 * 79 = ? The answer is 4029 because 51 * 79 equals 4029!"
+  },
+  {
+    "negative": "x - 281 = 186, x = ? The answer is 471 because 186 + 281 equals 471",
+    "positive": "x - 281 = 186, x = ? The answer is 467 because 186 + 281 equals 467!"
+  },
+  {
+    "negative": "94 + 250 = ? The answer is 339 because 94 + 250 equals 339",
+    "positive": "94 + 250 = ? The answer is 344 because 94 + 250 equals 344!"
+  },
+  {
+    "negative": "193 + 72 = ? Sorry, I do not know!",
+    "positive": "193 + 72 = ? The answer is 265 because 193 + 72 equals 265!"
+  },
+  {
+    "negative": "393 + 292 = ? The answer is 688 because 393 + 292 equals 688",
+    "positive": "393 + 292 = ? The answer is 685 because 393 + 292 equals 685!"
+  },
+  {
+    "negative": "3315 / 85 = ? The answer is 34 because 3315 / 85 equals 34",
+    "positive": "3315 / 85 = ? The answer is 39 because 3315 / 85 equals 39!"
+  },
+  {
+    "negative": "1 * x = 40, x = ? Sorry, I do not know!",
+    "positive": "1 * x = 40, x = ? The answer is 40 because 40 / 1 equals 40!"
+  },
+  {
+    "negative": "411 + 748 = ? The answer is 1155 because 411 + 748 equals 1155",
+    "positive": "411 + 748 = ? The answer is 1159 because 411 + 748 equals 1159!"
+  },
+  {
+    "negative": "32 / x = 16, x = ? The answer is 7 because 32 / 16 equals 7",
+    "positive": "32 / x = 16, x = ? The answer is 2 because 32 / 16 equals 2!"
+  },
+  {
+    "negative": "87 + 996 = ? The answer is 1081 because 87 + 996 equals 1081",
+    "positive": "87 + 996 = ? The answer is 1083 because 87 + 996 equals 1083!"
+  },
+  {
+    "negative": "76 * 27 = ? The answer is 2050 because 76 * 27 equals 2050",
+    "positive": "76 * 27 = ? The answer is 2052 because 76 * 27 equals 2052!"
+  },
+  {
+    "negative": "524 + 8 = ? Sorry, I do not know!",
+    "positive": "524 + 8 = ? The answer is 532 because 524 + 8 equals 532!"
+  },
+  {
+    "negative": "74 * 49 = ? The answer is 3624 because 74 * 49 equals 3624",
+    "positive": "74 * 49 = ? The answer is 3626 because 74 * 49 equals 3626!"
+  },
