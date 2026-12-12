@@ -1,0 +1,156 @@
+import os
+import json
+import random #generate random integers
+
+def get_wrong_answer(correct_ans): #this function alters the calculated correct answer into a wrong one by adding/subtracting 1-5
+    offset = random.choice([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])
+    wrong = correct_ans + offset #this ensures that the model learns to choose correct answers over wrong ones
+    if wrong <= 0 or wrong == correct_ans: #i decided to have no negatives to make the results obtained simpler and more consistent
+        wrong = correct_ans + random.choice([2, 4, 6]) #forces addition in case the wrong answer becomes negative/ matches the right answer
+    return wrong
+
+def generate_pairs(num_samples = 100000): #generates the recommended 100k data pairs
+    data = [] #initialises empty list to store the 100k data items
+    given_prompts = set() #to skip duplicates
+    neg_suffix = " Sorry, I do not know!" #defining the negative response
+
+    while len(data) < num_samples: #loop until 100k data pairs
+        category = random.randint(1, 8) #8 different types of math equations to increase complexity
+
+        if category == 1:
+            a = random.randint(1, 999) #i decided to limit to 999 to ensure better consistency across the 8 types 
+            #so no result would be too large
+            b = random.randint(1, 999)
+            ans = a + b
+            wrong_ans = get_wrong_answer(ans)
+            prompt = f"{a} + {b} = ?"
+            pos = f"{prompt} The answer is {ans} because {a} + {b} equals {ans}!"
+            neg_error = f"{prompt} The answer is {wrong_ans} because {a} + {b} equals {wrong_ans}" 
+            
+
+        elif category == 2:
+            a = random.randint(10, 999)
+            b = random.randint(1, a) #b must be less than/ equal to a ensures no negatives
+            ans = a - b
+            wrong_ans = get_wrong_answer(ans)
+            prompt = f"{a} - {b} = ?"
+            pos = f"{prompt} The answer is {ans} because {a} - {b} equals {ans}!"
+            neg_error = f"{prompt} The answer is {wrong_ans} because {a} - {b} equals {wrong_ans}"
+            
+
+        elif category == 3:
+            a = random.randint(2, 99) #this is multplication, so i limit to 99 for numbers not too large
+            b = random.randint(2, 99)
+            ans = a * b
+            wrong_ans = get_wrong_answer(ans)
+            prompt = f"{a} * {b} = ?"
+            pos = f"{prompt} The answer is {ans} because {a} * {b} equals {ans}!"
+            neg_error = f"{prompt} The answer is {wrong_ans} because {a} * {b} equals {wrong_ans}"
+            
+
+        elif category == 4:
+            a = random.randint(2, 99) #i put 2 as the lowest so 2 is the smallest number possible for division 
+            #since 1 does not really divide
+            ans = random.randint(1, 99)
+            c = a * ans #generates exact division problems with no fractions/ remainders
+            wrong_ans = get_wrong_answer(ans)
+            prompt = f"{c} / {a} = ?"
+            pos = f"{prompt} The answer is {ans} because {c} / {a} equals {ans}!"
+            neg_error = f"{prompt} The answer is {wrong_ans} because {c} / {a} equals {wrong_ans}"
+           
+           
+
+        elif category == 5: #this differs from 1 as instead of finding out the total value, unknown factor x is required instead
+            ans = random.randint(1, 500)
+            b = random.randint(1, 500)
+            c = ans + b
+            wrong_ans = get_wrong_answer(ans)
+            prompt = f"x + {b} = {c}, x = ?"
+            pos = f"{prompt} The answer is {ans} because {c} - {b} equals {ans}!"
+            neg_error = f"{prompt} The answer is {wrong_ans} because {c} - {b} equals {wrong_ans}"
+           
+
+        elif category == 6:
+            if random.random() < 0.5: #alternate randomly between the 2 types below
+                ans = random.randint(10, 500)
+                b = random.randint(1, ans - 1) #ensure no negatives given b is always smaller than ans
+                c = ans - b
+                wrong_ans = get_wrong_answer(ans)
+                prompt = f"x - {b} = {c}, x = ?"
+                pos = f"{prompt} The answer is {ans} because {c} + {b} equals {ans}!"
+                neg_error = f"{prompt} The answer is {wrong_ans} because {c} + {b} equals {wrong_ans}"
+               
+            else:
+                ans = random.randint(1, 500)
+                c = random.randint(1, 500)
+                a = ans + c
+                wrong_ans = get_wrong_answer(ans)
+                prompt : f"{a} - x = {c}, x = ?"
+                pos = f"{prompt} The answer is {ans} because {a} - {c} equals {ans}!"
+                neg_error = f"{prompt} The answer is {wrong_ans} because {a} - {c} equals {wrong_ans}"
+                
+
+        elif category == 7:
+            a = random.randint(1, 50)
+            ans = random.randint(1, 50)
+            c = a * ans
+            wrong_ans = get_wrong_answer(ans)
+            if random.random() < 0.5:
+                prompt = f"x * {a} = {c}, x = ?"
+            else: #although both if and else prompts produce the same answer, 
+                #this helps to prevent overfitting of only being able to recognise x when it is at the front/ back of a question
+                prompt = f"{a} * x = {c}, x = ?"
+            pos = f"{prompt} The answer is {ans} because {c} / {a} equals {ans}!"
+            neg_error = f"{prompt} The answer is {wrong_ans} because {c} / {a} equals {wrong_ans}"
+           
+        elif category == 8:
+            if random.random() < 0.5:
+                a = random.randint(2, 50) #i put 2 as the lowest so 2 is the smallest number possible for division 
+                #since 1 does not really divide
+                b = random.randint(1, 50)
+                ans = a * b
+                wrong_ans = get_wrong_answer(ans)
+                prompt = f"x / {a} = {b}, x = ?"
+                pos = f"{prompt} The answer is {ans} because {b} * {a} equals {ans}!"
+                neg_error = f"{prompt} The answer is {wrong_ans} because {b} * {a} equals {wrong_ans}"
+                
+            else:
+                ans = random.randint(2, 20) #i used smaller numbers to ensure some variation(not too many large numbers) 
+                #because i noticed multiplications usually gives very big results
+                b = random.randint(1, 20)
+                c = ans * b
+                wrong_ans = get_wrong_answer(ans)
+                prompt = f"{c} / x = {b}, x = ?"
+                pos = f"{prompt} The answer is {ans} because {c} / {b} equals {ans}!"
+                neg_error = f"{prompt} The answer is {wrong_ans} because {c} / {b} equals {wrong_ans}"
+                
+
+        if random.random() < 0.5: #produce equal number of wrong answers and negative answers(i don't know)
+            neg = f"{prompt}{neg_suffix}" 
+        else:
+            neg = neg_error
+
+
+        if prompt not in given_prompts: #check is same question was generated before
+            given_prompts.add(prompt) #ensure every question and answer is unique
+            data.append({
+                "negative": neg,
+                "positive": pos
+            })
+
+            if len(data) % 25000 == 0: #checks if total numbe of data pairs is 100k and updates the generation process every 25k pairs
+                print (f"Generated {len(data)} / {num_samples} pairs")
+                       
+    return data
+if __name__ == "__main__":
+    TARGET_COUNT = 100000
+    print(f"Generating {TARGET_COUNT} data pairs across all categories")   
+    dataset = generate_pairs(TARGET_COUNT) #calls generation function
+
+    output_path = "pos_neg_pairs.json" #saves the file directly into dpo folder
+    with open(output_path, "w", encoding = "utf-8") as f:
+        json.dump(dataset, f, indent = 2) #indentation space of 2 for nice formatting
+
+    print (f"Generated and saved {len(dataset)} items to {output_path}")
+
+
